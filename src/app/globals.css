@@ -1,0 +1,151 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ───────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+/* ─── LookiJob Design Tokens ─────────────────────────────────────────────── */
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f4f0;
+  --text-primary: #0d0d0d;
+  --text-muted: #6b6b6b;
+  --accent: #8b5cf6;
+  --border: #e0ddd6;
+  --surface: #fafaf8;
+}
+
+.dark {
+  --bg-primary: #0f0f0e;
+  --bg-secondary: #1a1a18;
+  --text-primary: #f0ede6;
+  --text-muted: #888880;
+  --accent: #8b5cf6;
+  --border: #2a2a27;
+  --surface: #161614;
+}
+
+/* ─── LookiJob Theme (class-based, used by existing components) ──────────── */
+
+.theme-dark {
+  --bg: #070610;
+  --bg-panel: rgba(255,255,255,0.025);
+  --bg-panel-hover: rgba(255,255,255,0.045);
+  --border-color: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.13);
+  --text: #ffffff;
+  --text-muted: rgba(255,255,255,0.62);
+  --text-faint: rgba(255,255,255,0.40);
+  --text-very-faint: rgba(255,255,255,0.22);
+  --error: rgba(255,80,80,0.9);
+  --error-surface: rgba(255,80,80,0.08);
+  --error-border: rgba(255,80,80,0.2);
+  --green: rgba(80,210,120,0.9);
+  --green-surface: rgba(80,210,120,0.07);
+  --green-border: rgba(80,210,120,0.2);
+  --shadow: rgba(0,0,0,0.6);
+  --sidebar-bg: #050410;
+  --header-bg: #050410;
+  --input-bg: rgba(255,255,255,0.03);
+  --input-bg-focus: rgba(255,255,255,0.055);
+  --primary-color: oklch(0.922 0 0);
+  --surface: rgba(255,255,255,0.04);
+
+  /* Shadcn token bridge */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --muted: var(--surface);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--primary-color);
+  --primary: var(--primary-color);
+  --primary-foreground: #070610;
+  --secondary: rgba(255,255,255,0.06);
+  --secondary-foreground: var(--text);
+  --accent: rgba(255,255,255,0.06);
+  --accent-foreground: var(--text);
+  --destructive: var(--error);
+  --destructive-foreground: var(--text);
+}
+
+.theme-light {
+  --bg: #ffffff;
+  --bg-panel: rgba(0,0,0,0.03);
+  --bg-panel-hover: rgba(0,0,0,0.055);
+  --border-color: rgba(0,0,0,0.09);
+  --border-strong: rgba(0,0,0,0.15);
+  --text: #0d0b14;
+  --text-muted: rgba(0,0,0,0.58);
+  --text-faint: rgba(0,0,0,0.38);
+  --text-very-faint: rgba(0,0,0,0.22);
+  --error: rgba(185,30,30,0.9);
+  --error-surface: rgba(185,30,30,0.07);
+  --error-border: rgba(185,30,30,0.20);
+  --green: rgba(20,130,55,0.9);
+  --green-surface: rgba(20,130,55,0.07);
+  --green-border: rgba(20,130,55,0.20);
+  --shadow: rgba(0,0,0,0.15);
+  --sidebar-bg: #f7f5ff;
+  --header-bg: #f7f5ff;
+  --input-bg: rgba(0,0,0,0.035);
+  --input-bg-focus: rgba(0,0,0,0.06);
+  --primary-color: #0d0b14;
+  --surface: rgba(0,0,0,0.035);
+
+  /* Shadcn token bridge */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --muted: var(--surface);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--primary-color);
+  --primary: var(--primary-color);
+  --primary-foreground: #ffffff;
+  --secondary: rgba(0,0,0,0.05);
+  --secondary-foreground: var(--text);
+  --accent: rgba(0,0,0,0.05);
+  --accent-foreground: var(--text);
+  --destructive: var(--error);
+  --destructive-foreground: var(--text);
+}
+
+/* ─── Smooth theme transitions ───────────────────────────────────────────── */
+body, main {
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --ring: oklch(0.922 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+  }
+  * {
+    @apply border-border outline-transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+  html {
+    font-size: 16px;
+  }
+}
