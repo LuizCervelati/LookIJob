@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# supabase temp (contém project ref e org id)
+supabase/.temp/
+
+# logs de desenvolvimento
+dev-server.log
+*.log
+
+# claude config local
+.claude.json
